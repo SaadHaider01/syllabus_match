@@ -10,22 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
-import { 
-  Upload, 
-  FileText, 
-  Download, 
-  Brain, 
-  History, 
-  Save, 
-  BookOpen,
-  HelpCircle,
-  Settings,
-  BarChart3,
-  CheckCircle,
-  AlertCircle,
-  Zap,
-  GraduationCap
-} from 'lucide-react';
+import { Upload, FileText, Download, Brain, History, Save, BookOpen, CircleHelp as HelpCircle, Settings, ChartBar as BarChart3, CircleCheck as CheckCircle, CircleAlert as AlertCircle, Zap, GraduationCap } from 'lucide-react';
 import { analyzeQuestions, uploadPDF, getModules } from '@/lib/api';
 import { saveAnalysisResult, getAnalysisHistory, saveFeedback } from '@/lib/supabase';
 

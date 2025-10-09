@@ -10,7 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
-import { Upload, FileText, Download, Brain, History, Save, BookOpen, CircleHelp as HelpCircle, Settings, ChartBar as BarChart3, CircleCheck as CheckCircle, CircleAlert as AlertCircle, Zap, GraduationCap } from 'lucide-react';
+import { Upload, FileText, Download, Brain, History, BookOpen, HelpCircle, Settings, BarChart3, CheckCircle, AlertCircle, Zap, GraduationCap } from 'lucide-react';
 import { analyzeQuestions, uploadPDF, getModules } from '@/lib/api';
 import { saveAnalysisResult, getAnalysisHistory, saveFeedback } from '@/lib/supabase';
 
@@ -259,34 +259,33 @@ const SyllabusAnalyzer = () => {
   const stats = getAnalysisStats();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
       {/* Header */}
-      <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 py-4">
+      <div className="bg-white shadow-sm border-b sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl">
+                <div className="p-3 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl shadow-lg">
                   <GraduationCap className="h-8 w-8 text-white" />
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                  <h1 className="text-3xl font-bold text-gray-900">
                     AI Syllabus Analyzer
                   </h1>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">
-                    Advanced Question-Syllabus Relevancy Assessment System
+                  <p className="text-sm text-gray-600">
+                    B.Tech IT Final Year Project - Question-Syllabus Relevancy Assessment
                   </p>
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
-                <Zap className="w-3 h-3 mr-1" />
+            <div className="flex items-center gap-3">
+              <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 px-3 py-1">
+                <Zap className="w-4 h-4 mr-1" />
                 AI Powered
               </Badge>
               <Button
                 variant="outline"
-                size="sm"
                 onClick={loadAnalysisHistory}
                 className="flex items-center gap-2"
               >
@@ -298,78 +297,90 @@ const SyllabusAnalyzer = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto p-6 space-y-6">
-        {/* Navigation Tabs */}
+      <div className="max-w-7xl mx-auto p-6">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-3 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm">
-            <TabsTrigger value="input" className="flex items-center gap-2">
+          <TabsList className="grid w-full grid-cols-3 mb-8">
+            <TabsTrigger value="input" className="flex items-center gap-2 py-3">
               <Upload className="w-4 h-4" />
               Input & Upload
             </TabsTrigger>
-            <TabsTrigger value="settings" className="flex items-center gap-2">
+            <TabsTrigger value="settings" className="flex items-center gap-2 py-3">
               <Settings className="w-4 h-4" />
               Analysis Settings
             </TabsTrigger>
-            <TabsTrigger value="results" className="flex items-center gap-2" disabled={!results.length}>
+            <TabsTrigger value="results" className="flex items-center gap-2 py-3" disabled={!results.length}>
               <BarChart3 className="w-4 h-4" />
               Results & Analytics
             </TabsTrigger>
           </TabsList>
 
           {/* Input Tab */}
-          <TabsContent value="input" className="space-y-6">
-            <div className="grid lg:grid-cols-2 gap-6">
+          <TabsContent value="input" className="space-y-8">
+            <div className="grid lg:grid-cols-2 gap-8">
               {/* Syllabus Content */}
-              <Card className="shadow-lg border-0 bg-white/70 dark:bg-slate-800/70 backdrop-blur-sm">
-                <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-t-lg">
+              <Card className="shadow-lg">
+                <CardHeader className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-t-lg">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-lg">
-                      <BookOpen className="h-5 w-5 text-blue-600 dark:text-blue-400" />
-                    </div>
+                    <BookOpen className="h-6 w-6 text-blue-600" />
                     <div>
-                      <CardTitle className="text-xl text-blue-900 dark:text-blue-100">
+                      <CardTitle className="text-xl text-blue-900">
                         Syllabus Content
                       </CardTitle>
-                      <CardDescription className="text-blue-700 dark:text-blue-300">
+                      <CardDescription className="text-blue-700">
                         Upload PDF or paste your course syllabus
                       </CardDescription>
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="p-6 space-y-4">
-                  <div className="border-2 border-dashed border-blue-200 dark:border-blue-700 rounded-xl p-6 text-center bg-blue-50/50 dark:bg-blue-900/10 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors">
-                    <Upload className="mx-auto h-12 w-12 text-blue-400 mb-4" />
-                    <Input
-                      type="file"
-                      accept=".pdf,.txt,.doc,.docx"
-                      onChange={handleSyllabusUpload}
-                      className="mb-3 border-blue-200 focus:border-blue-400"
-                      disabled={isLoading}
-                    />
-                    <p className="text-sm text-slate-600 dark:text-slate-400">
-                      Supports PDF, TXT, DOC, DOCX files
-                    </p>
-                    {syllabusFileName && (
-                      <Badge variant="secondary" className="mt-2">
-                        <FileText className="w-3 h-3 mr-1" />
-                        {syllabusFileName}
-                      </Badge>
-                    )}
+                <CardContent className="p-6 space-y-6">
+                  {/* Upload Section */}
+                  <div className="space-y-4">
+                    <div className="border-2 border-dashed border-blue-300 rounded-lg p-6 text-center bg-blue-50 hover:bg-blue-100 transition-colors">
+                      <Upload className="mx-auto h-10 w-10 text-blue-500 mb-3" />
+                      <Input
+                        type="file"
+                        accept=".pdf,.txt,.doc,.docx"
+                        onChange={handleSyllabusUpload}
+                        className="mb-3"
+                        disabled={isLoading}
+                      />
+                      <p className="text-sm text-gray-600">
+                        Upload PDF, TXT, DOC, or DOCX files
+                      </p>
+                      {syllabusFileName && (
+                        <Badge variant="secondary" className="mt-2">
+                          <FileText className="w-3 h-3 mr-1" />
+                          {syllabusFileName}
+                        </Badge>
+                      )}
+                    </div>
                   </div>
                   
-                  <div className="relative">
+                  {/* Text Input */}
+                  <div className="space-y-3">
+                    <label className="text-sm font-medium text-gray-700">
+                      Or paste syllabus content:
+                    </label>
                     <Textarea
-                      placeholder="Or paste your syllabus content here...&#10;&#10;Example:&#10;Module 1: Introduction to Data Structures&#10;- Arrays and Linked Lists&#10;- Stack and Queue operations&#10;&#10;Module 2: Algorithms&#10;- Sorting algorithms&#10;- Search algorithms"
+                      placeholder="Paste your syllabus content here...
+
+Example:
+Module 1: Introduction to Data Structures
+- Arrays and Linked Lists
+- Stack and Queue operations
+
+Module 2: Algorithms
+- Sorting algorithms (Bubble, Quick, Merge)
+- Search algorithms (Linear, Binary)"
                       value={syllabusText}
                       onChange={(e) => setSyllabusText(e.target.value)}
-                      className="min-h-[200px] resize-none border-blue-200 focus:border-blue-400 bg-white/50 dark:bg-slate-800/50"
+                      className="min-h-[250px] text-sm"
                       disabled={isLoading}
                     />
                     {syllabusText && (
-                      <div className="absolute bottom-3 right-3">
-                        <Badge variant="outline" className="bg-white/80 dark:bg-slate-800/80">
-                          {syllabusText.length} chars
-                        </Badge>
+                      <div className="flex justify-between text-xs text-gray-500">
+                        <span>{syllabusText.length} characters</span>
+                        <span>{syllabusText.split('\n').length} lines</span>
                       </div>
                     )}
                   </div>
@@ -395,9 +406,9 @@ const SyllabusAnalyzer = () => {
                   )}
                   
                   {modules.length > 0 && (
-                    <Alert className="bg-green-50 border-green-200 dark:bg-green-900/20 dark:border-green-700">
+                    <Alert className="bg-green-50 border-green-200">
                       <CheckCircle className="h-4 w-4 text-green-600" />
-                      <AlertDescription className="text-green-800 dark:text-green-200">
+                      <AlertDescription className="text-green-800">
                         Successfully detected {modules.length} modules in the syllabus
                       </AlertDescription>
                     </Alert>
@@ -405,68 +416,76 @@ const SyllabusAnalyzer = () => {
                 </CardContent>
               </Card>
 
-              {/* Questions Content - Enhanced */}
-              <Card className="shadow-lg border-0 bg-white/70 dark:bg-slate-800/70 backdrop-blur-sm">
-                <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 rounded-t-lg">
+              {/* Questions Content */}
+              <Card className="shadow-lg">
+                <CardHeader className="bg-gradient-to-r from-purple-50 to-purple-100 rounded-t-lg">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-purple-100 dark:bg-purple-900/50 rounded-lg">
-                      <HelpCircle className="h-5 w-5 text-purple-600 dark:text-purple-400" />
-                    </div>
+                    <HelpCircle className="h-6 w-6 text-purple-600" />
                     <div>
-                      <CardTitle className="text-xl text-purple-900 dark:text-purple-100">
+                      <CardTitle className="text-xl text-purple-900">
                         Questions to Analyze
                       </CardTitle>
-                      <CardDescription className="text-purple-700 dark:text-purple-300">
+                      <CardDescription className="text-purple-700">
                         Upload question bank or enter questions manually
                       </CardDescription>
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="p-6 space-y-4">
-                  <div className="border-2 border-dashed border-purple-200 dark:border-purple-700 rounded-xl p-6 text-center bg-purple-50/50 dark:bg-purple-900/10 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors">
-                    <HelpCircle className="mx-auto h-12 w-12 text-purple-400 mb-4" />
-                    <Input
-                      type="file"
-                      accept=".pdf,.txt,.doc,.docx"
-                      onChange={handleQuestionsUpload}
-                      className="mb-3 border-purple-200 focus:border-purple-400"
-                      disabled={isLoading}
-                    />
-                    <p className="text-sm text-slate-600 dark:text-slate-400">
-                      Upload question bank (PDF, TXT, DOC, DOCX)
-                    </p>
-                    {questionsFileName && (
-                      <Badge variant="secondary" className="mt-2">
-                        <FileText className="w-3 h-3 mr-1" />
-                        {questionsFileName}
-                      </Badge>
-                    )}
+                <CardContent className="p-6 space-y-6">
+                  {/* Upload Section */}
+                  <div className="space-y-4">
+                    <div className="border-2 border-dashed border-purple-300 rounded-lg p-6 text-center bg-purple-50 hover:bg-purple-100 transition-colors">
+                      <HelpCircle className="mx-auto h-10 w-10 text-purple-500 mb-3" />
+                      <Input
+                        type="file"
+                        accept=".pdf,.txt,.doc,.docx"
+                        onChange={handleQuestionsUpload}
+                        className="mb-3"
+                        disabled={isLoading}
+                      />
+                      <p className="text-sm text-gray-600">
+                        Upload question bank (PDF, TXT, DOC, DOCX)
+                      </p>
+                      {questionsFileName && (
+                        <Badge variant="secondary" className="mt-2">
+                          <FileText className="w-3 h-3 mr-1" />
+                          {questionsFileName}
+                        </Badge>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="relative">
+                  {/* Text Input */}
+                  <div className="space-y-3">
+                    <label className="text-sm font-medium text-gray-700">
+                      Or enter questions manually (one per line):
+                    </label>
                     <Textarea
-                      placeholder="Enter your questions here (one per line):&#10;&#10;1. What are the different types of data structures?&#10;2. Explain the working of binary search algorithm&#10;3. Compare stack and queue data structures&#10;4. What is the time complexity of merge sort?&#10;5. How do you implement a linked list?"
+                      placeholder="Enter your questions here (one per line):
+
+1. What are the different types of data structures?
+2. Explain the working of binary search algorithm
+3. Compare stack and queue data structures
+4. What is the time complexity of merge sort?
+5. How do you implement a linked list?
+6. Describe the concept of recursion with examples"
                       value={questions}
                       onChange={(e) => setQuestions(e.target.value)}
-                      className="min-h-[200px] resize-none border-purple-200 focus:border-purple-400 bg-white/50 dark:bg-slate-800/50 text-base"
+                      className="min-h-[250px] text-sm"
                       disabled={isLoading}
                     />
                     {questions && (
-                      <div className="absolute bottom-3 right-3 flex gap-2">
-                        <Badge variant="outline" className="bg-white/80 dark:bg-slate-800/80">
-                          {questions.split('\n').filter(q => q.trim()).length} questions
-                        </Badge>
-                        <Badge variant="outline" className="bg-white/80 dark:bg-slate-800/80">
-                          {questions.length} chars
-                        </Badge>
+                      <div className="flex justify-between text-xs text-gray-500">
+                        <span>{questions.split('\n').filter(q => q.trim()).length} questions</span>
+                        <span>{questions.length} characters</span>
                       </div>
                     )}
                   </div>
 
                   {questions && (
-                    <Alert className="bg-blue-50 border-blue-200 dark:bg-blue-900/20 dark:border-blue-700">
+                    <Alert className="bg-blue-50 border-blue-200">
                       <AlertCircle className="h-4 w-4 text-blue-600" />
-                      <AlertDescription className="text-blue-800 dark:text-blue-200">
+                      <AlertDescription className="text-blue-800">
                         <strong>Tip:</strong> For best results, write clear, specific questions. Each question should be on a separate line.
                       </AlertDescription>
                     </Alert>
@@ -477,28 +496,26 @@ const SyllabusAnalyzer = () => {
           </TabsContent>
 
           {/* Settings Tab */}
-          <TabsContent value="settings" className="space-y-6">
-            <Card className="shadow-lg border-0 bg-white/70 dark:bg-slate-800/70 backdrop-blur-sm">
-              <CardHeader className="bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-t-lg">
+          <TabsContent value="settings" className="space-y-8">
+            <Card className="shadow-lg">
+              <CardHeader className="bg-gradient-to-r from-emerald-50 to-emerald-100 rounded-t-lg">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-emerald-100 dark:bg-emerald-900/50 rounded-lg">
-                    <Settings className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
-                  </div>
+                  <Settings className="h-6 w-6 text-emerald-600" />
                   <div>
-                    <CardTitle className="text-xl text-emerald-900 dark:text-emerald-100">
+                    <CardTitle className="text-xl text-emerald-900">
                       Analysis Configuration
                     </CardTitle>
-                    <CardDescription className="text-emerald-700 dark:text-emerald-300">
+                    <CardDescription className="text-emerald-700">
                       Configure analysis parameters and start processing
                     </CardDescription>
                   </div>
                 </div>
               </CardHeader>
-              <CardContent className="p-6 space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-4">
+              <CardContent className="p-8 space-y-8">
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div className="space-y-6">
                     <div>
-                      <label className="block text-sm font-semibold mb-3 text-slate-700 dark:text-slate-300">
+                      <label className="block text-sm font-semibold mb-4 text-gray-700">
                         Relevancy Threshold: {(threshold[0] * 100).toFixed(0)}%
                       </label>
                       <Slider
@@ -510,39 +527,39 @@ const SyllabusAnalyzer = () => {
                         className="w-full"
                         disabled={isLoading}
                       />
-                      <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      <div className="flex justify-between text-xs text-gray-500 mt-2">
                         <span>10% (Very Lenient)</span>
                         <span>50% (Balanced)</span>
                         <span>100% (Very Strict)</span>
                       </div>
                     </div>
 
-                    <Alert className="bg-amber-50 border-amber-200 dark:bg-amber-900/20 dark:border-amber-700">
+                    <Alert className="bg-amber-50 border-amber-200">
                       <AlertCircle className="h-4 w-4 text-amber-600" />
-                      <AlertDescription className="text-amber-800 dark:text-amber-200">
+                      <AlertDescription className="text-amber-800">
                         <strong>Recommendation:</strong> Use 75% threshold for academic assessments, 60% for exploratory analysis.
                       </AlertDescription>
                     </Alert>
                   </div>
 
                   <div className="space-y-4">
-                    <div className="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-4">
-                      <h4 className="font-semibold text-slate-700 dark:text-slate-300 mb-2">Analysis Summary</h4>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex justify-between">
-                          <span className="text-slate-600 dark:text-slate-400">Syllabus Content:</span>
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h4 className="font-semibold text-gray-700 mb-4">Analysis Summary</h4>
+                      <div className="space-y-3 text-sm">
+                        <div className="flex justify-between items-center">
+                          <span className="text-gray-600">Syllabus Content:</span>
                           <Badge variant={syllabusText ? "default" : "secondary"}>
                             {syllabusText ? "Ready" : "Missing"}
                           </Badge>
                         </div>
-                        <div className="flex justify-between">
-                          <span className="text-slate-600 dark:text-slate-400">Questions:</span>
+                        <div className="flex justify-between items-center">
+                          <span className="text-gray-600">Questions:</span>
                           <Badge variant={questions ? "default" : "secondary"}>
                             {questions ? `${questions.split('\n').filter(q => q.trim()).length} loaded` : "Missing"}
                           </Badge>
                         </div>
-                        <div className="flex justify-between">
-                          <span className="text-slate-600 dark:text-slate-400">Modules Detected:</span>
+                        <div className="flex justify-between items-center">
+                          <span className="text-gray-600">Modules Detected:</span>
                           <Badge variant={modules.length > 0 ? "default" : "secondary"}>
                             {modules.length > 0 ? `${modules.length} modules` : "None"}
                           </Badge>
@@ -552,11 +569,11 @@ const SyllabusAnalyzer = () => {
                   </div>
                 </div>
                 
-                <div className="flex gap-4 pt-4 border-t border-slate-200 dark:border-slate-700">
+                <div className="flex gap-4 pt-6 border-t border-gray-200">
                   <Button 
                     onClick={analyzeQuestionsHandler} 
                     disabled={isLoading || !syllabusText.trim() || !questions.trim()}
-                    className="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3"
+                    className="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-4 text-lg"
                     size="lg"
                   >
                     {isLoading ? (
@@ -576,7 +593,7 @@ const SyllabusAnalyzer = () => {
                     <Button 
                       onClick={exportResults}
                       variant="outline"
-                      className="px-6"
+                      className="px-8"
                       size="lg"
                     >
                       <Download className="w-4 h-4 mr-2" />
@@ -589,60 +606,58 @@ const SyllabusAnalyzer = () => {
           </TabsContent>
 
           {/* Results Tab */}
-          <TabsContent value="results" className="space-y-6">
+          <TabsContent value="results" className="space-y-8">
             {stats && (
               <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200 dark:border-blue-700">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{stats.totalQuestions}</div>
-                    <div className="text-sm text-blue-700 dark:text-blue-300">Total Questions</div>
+                <Card className="bg-gradient-to-br from-blue-50 to-blue-100 border-blue-200">
+                  <CardContent className="p-6 text-center">
+                    <div className="text-3xl font-bold text-blue-600">{stats.totalQuestions}</div>
+                    <div className="text-sm text-blue-700">Total Questions</div>
                   </CardContent>
                 </Card>
-                <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 border-green-200 dark:border-green-700">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-green-600 dark:text-green-400">{stats.relevantQuestions}</div>
-                    <div className="text-sm text-green-700 dark:text-green-300">Relevant</div>
+                <Card className="bg-gradient-to-br from-green-50 to-green-100 border-green-200">
+                  <CardContent className="p-6 text-center">
+                    <div className="text-3xl font-bold text-green-600">{stats.relevantQuestions}</div>
+                    <div className="text-sm text-green-700">Relevant</div>
                   </CardContent>
                 </Card>
-                <Card className="bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20 border-red-200 dark:border-red-700">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-red-600 dark:text-red-400">{stats.irrelevantQuestions}</div>
-                    <div className="text-sm text-red-700 dark:text-red-300">Irrelevant</div>
+                <Card className="bg-gradient-to-br from-red-50 to-red-100 border-red-200">
+                  <CardContent className="p-6 text-center">
+                    <div className="text-3xl font-bold text-red-600">{stats.irrelevantQuestions}</div>
+                    <div className="text-sm text-red-700">Irrelevant</div>
                   </CardContent>
                 </Card>
-                <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border-purple-200 dark:border-purple-700">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">{stats.avgRelevancy.toFixed(1)}%</div>
-                    <div className="text-sm text-purple-700 dark:text-purple-300">Avg Score</div>
+                <Card className="bg-gradient-to-br from-purple-50 to-purple-100 border-purple-200">
+                  <CardContent className="p-6 text-center">
+                    <div className="text-3xl font-bold text-purple-600">{stats.avgRelevancy.toFixed(1)}%</div>
+                    <div className="text-sm text-purple-700">Avg Score</div>
                   </CardContent>
                 </Card>
-                <Card className="bg-gradient-to-br from-indigo-50 to-indigo-100 dark:from-indigo-900/20 dark:to-indigo-800/20 border-indigo-200 dark:border-indigo-700">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">{stats.coveragePercentage.toFixed(1)}%</div>
-                    <div className="text-sm text-indigo-700 dark:text-indigo-300">Coverage</div>
+                <Card className="bg-gradient-to-br from-indigo-50 to-indigo-100 border-indigo-200">
+                  <CardContent className="p-6 text-center">
+                    <div className="text-3xl font-bold text-indigo-600">{stats.coveragePercentage.toFixed(1)}%</div>
+                    <div className="text-sm text-indigo-700">Coverage</div>
                   </CardContent>
                 </Card>
               </div>
             )}
 
             {results.length > 0 && (
-              <Card className="shadow-lg border-0 bg-white/70 dark:bg-slate-800/70 backdrop-blur-sm">
-                <CardHeader className="bg-gradient-to-r from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-700 rounded-t-lg">
+              <Card className="shadow-lg">
+                <CardHeader className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-t-lg">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-slate-100 dark:bg-slate-700 rounded-lg">
-                        <BarChart3 className="h-5 w-5 text-slate-600 dark:text-slate-400" />
-                      </div>
+                      <BarChart3 className="h-6 w-6 text-gray-600" />
                       <div>
-                        <CardTitle className="text-xl text-slate-900 dark:text-slate-100">
+                        <CardTitle className="text-xl text-gray-900">
                           Detailed Analysis Results
                         </CardTitle>
-                        <CardDescription className="text-slate-700 dark:text-slate-300">
+                        <CardDescription className="text-gray-700">
                           Comprehensive question-syllabus relevancy assessment
                         </CardDescription>
                       </div>
                     </div>
-                    <Button onClick={exportResults} variant="outline" size="sm">
+                    <Button onClick={exportResults} variant="outline">
                       <Download className="w-4 h-4 mr-2" />
                       Export CSV
                     </Button>
@@ -652,7 +667,7 @@ const SyllabusAnalyzer = () => {
                   <div className="overflow-x-auto">
                     <Table>
                       <TableHeader>
-                        <TableRow className="bg-slate-50 dark:bg-slate-800">
+                        <TableRow className="bg-gray-50">
                           <TableHead className="min-w-[350px] font-semibold">Question</TableHead>
                           {modules.map((_, index) => (
                             <TableHead key={index} className="text-center min-w-[120px] font-semibold">
@@ -666,7 +681,7 @@ const SyllabusAnalyzer = () => {
                       </TableHeader>
                       <TableBody>
                         {results.map((result, questionIndex) => (
-                          <TableRow key={questionIndex} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                          <TableRow key={questionIndex} className="hover:bg-gray-50">
                             <TableCell className="font-medium">
                               <div className="max-w-[350px] overflow-hidden">
                                 <p className="text-sm leading-relaxed">{result.question}</p>
@@ -715,7 +730,7 @@ const SyllabusAnalyzer = () => {
                                   .filter(mr => mr.is_relevant)
                                   .map((mr, index) => (
                                     <div key={index} className="text-xs">
-                                      <span className="font-medium text-slate-600 dark:text-slate-400">
+                                      <span className="font-medium text-gray-600">
                                         M{mr.module_index + 1}:
                                       </span>
                                       <div className="flex flex-wrap gap-1 mt-1">
@@ -769,70 +784,69 @@ const SyllabusAnalyzer = () => {
 
         {/* History Modal */}
         {showHistory && (
-          <Card className="shadow-xl border-0 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm">
-            <CardHeader className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-t-lg">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-amber-100 dark:bg-amber-900/50 rounded-lg">
-                    <History className="h-5 w-5 text-amber-600 dark:text-amber-400" />
-                  </div>
-                  <div>
-                    <CardTitle className="text-xl text-amber-900 dark:text-amber-100">
-                      Analysis History
-                    </CardTitle>
-                    <CardDescription className="text-amber-700 dark:text-amber-300">
-                      Previous analysis sessions
-                    </CardDescription>
-                  </div>
-                </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setShowHistory(false)}
-                >
-                  Close
-                </Button>
-              </div>
-            </CardHeader>
-            <CardContent className="p-6">
-              <div className="space-y-3 max-h-80 overflow-y-auto">
-                {analysisHistory.length > 0 ? (
-                  analysisHistory.map((item, index) => (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between p-4 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors"
-                      onClick={() => loadHistoryItem(item)}
-                    >
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <Badge variant="outline" className="text-xs">
-                            {item.questions.length} questions
-                          </Badge>
-                          <Badge variant="outline" className="text-xs">
-                            {item.modules.length} modules
-                          </Badge>
-                          <Badge variant="outline" className="text-xs">
-                            {(item.threshold * 100).toFixed(0)}% threshold
-                          </Badge>
-                        </div>
-                        <p className="text-sm text-slate-600 dark:text-slate-400">
-                          {new Date(item.created_at).toLocaleString()}
-                        </p>
-                      </div>
-                      <Button variant="ghost" size="sm">
-                        Load
-                      </Button>
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <Card className="w-full max-w-4xl max-h-[80vh] overflow-hidden">
+              <CardHeader className="bg-gradient-to-r from-amber-50 to-orange-50">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <History className="h-6 w-6 text-amber-600" />
+                    <div>
+                      <CardTitle className="text-xl text-amber-900">
+                        Analysis History
+                      </CardTitle>
+                      <CardDescription className="text-amber-700">
+                        Previous analysis sessions
+                      </CardDescription>
                     </div>
-                  ))
-                ) : (
-                  <div className="text-center py-8 text-slate-500 dark:text-slate-400">
-                    <History className="mx-auto h-12 w-12 mb-4 opacity-50" />
-                    <p>No previous analyses found</p>
                   </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
+                  <Button
+                    variant="outline"
+                    onClick={() => setShowHistory(false)}
+                  >
+                    Close
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent className="p-6 overflow-y-auto">
+                <div className="space-y-4">
+                  {analysisHistory.length > 0 ? (
+                    analysisHistory.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer transition-colors"
+                        onClick={() => loadHistoryItem(item)}
+                      >
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge variant="outline" className="text-xs">
+                              {item.questions.length} questions
+                            </Badge>
+                            <Badge variant="outline" className="text-xs">
+                              {item.modules.length} modules
+                            </Badge>
+                            <Badge variant="outline" className="text-xs">
+                              {(item.threshold * 100).toFixed(0)}% threshold
+                            </Badge>
+                          </div>
+                          <p className="text-sm text-gray-600">
+                            {new Date(item.created_at).toLocaleString()}
+                          </p>
+                        </div>
+                        <Button variant="ghost" size="sm">
+                          Load
+                        </Button>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="text-center py-12 text-gray-500">
+                      <History className="mx-auto h-16 w-16 mb-4 opacity-50" />
+                      <p>No previous analyses found</p>
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         )}
       </div>
     </div>

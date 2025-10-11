@@ -9,7 +9,7 @@ import { Progress } from '@/components/ui/progress';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useToast } from '@/hooks/use-toast';
-import { Upload, FileText, Download, Brain, History, BookOpen, CircleHelp as HelpCircle, Settings, ChartBar as BarChart3, CircleCheck as CheckCircle, CircleAlert as AlertCircle, Zap, GraduationCap, Play, Loader2 } from 'lucide-react';
+import { Upload, FileText, Download, Brain, History, BookOpen, CircleHelp as HelpCircle, Settings, ChartBar as BarChart3, CircleCheck as CheckCircle, CircleAlert as AlertCircle, Zap, GraduationCap, Play, Loader as Loader2 } from 'lucide-react';
 import { analyzeQuestions, uploadPDF, getModules } from '@/lib/api';
 import { saveAnalysisResult, getAnalysisHistory, saveFeedback } from '@/lib/supabase';
 

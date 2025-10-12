@@ -30,7 +30,7 @@ A comprehensive web application that uses advanced AI and semantic analysis to d
 ## Technology Stack
 
 ### Frontend
-- **React 18** with JavaScript (converted from TypeScript)
+- **React 18** with JavaScript 
 - **Tailwind CSS** for styling
 - **shadcn/ui** component library
 - **Vite** for fast development and building

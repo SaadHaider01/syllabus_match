@@ -262,6 +262,4 @@ For issues and questions:
 3. Create an issue on GitHub
 4. Contact the development team
 
----
 
-Built with ❤️ using modern web technologies and AI.

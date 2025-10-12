@@ -67,7 +67,6 @@ Students deserve fair assessments. This tool ensures:
 - **shadcn/ui** component library for modern UI
 - **Vite** for fast development and optimized builds
 - **Lucide React** for beautiful icons
-=======
 - **React 18** with JavaScript 
 - **Tailwind CSS** for styling
 - **shadcn/ui** component library

@@ -61,7 +61,7 @@ Students deserve fair assessments. This tool ensures:
 ## Technology Stack
 
 ### Frontend
-<<<<<<< HEAD
+
 - **React 18** with JavaScript (ES6+)
 - **Tailwind CSS** for responsive styling
 - **shadcn/ui** component library for modern UI
@@ -72,7 +72,7 @@ Students deserve fair assessments. This tool ensures:
 - **Tailwind CSS** for styling
 - **shadcn/ui** component library
 - **Vite** for fast development and building
->>>>>>> 23b2415c9353d83faadc7297ab95cf3ed457a574
+
 
 ### Backend
 - **Flask 2.3** (Python) REST API
@@ -612,7 +612,7 @@ MIT License - see LICENSE file for details.
 - All contributors and testers
 
 
-<<<<<<< HEAD
+
 **Made with ❤️ for academic fairness and student success**
 
 *Ensuring every student gets tested fairly on what they were taught.*

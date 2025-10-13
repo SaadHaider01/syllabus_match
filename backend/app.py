@@ -80,6 +80,39 @@ def preprocess_text(text):
     text = re.sub(r'[^\w\s.,!?;:-]', '', text)
     return text
 
+def extract_key_concepts(text):
+    """Extract key concepts and technical terms from text"""
+    try:
+        stop_words = set(stopwords.words('english'))
+
+        # Tokenize
+        words = word_tokenize(text.lower())
+
+        # Extract meaningful terms (longer words, technical terms)
+        concepts = []
+        for word in words:
+            word_clean = word.strip(string.punctuation)
+            # Keep technical terms (capitalized, compound words, longer words)
+            if (len(word_clean) > 4 and
+                word_clean not in stop_words and
+                word_clean.isalpha()):
+                concepts.append(word_clean)
+
+        # Also extract noun phrases and key terms
+        # Find capitalized sequences (likely important terms)
+        cap_pattern = r'\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b'
+        capitalized_terms = re.findall(cap_pattern, text)
+
+        for term in capitalized_terms:
+            term_clean = term.lower()
+            if term_clean not in concepts:
+                concepts.append(term_clean)
+
+        return concepts
+    except Exception as e:
+        logger.error(f"Error extracting key concepts: {e}")
+        return []
+
 def extract_modules(syllabus_text):
     """Extract modules/sections from syllabus text"""
     try:
@@ -118,14 +151,72 @@ def extract_modules(syllabus_text):
         logger.error(f"Error extracting modules: {e}")
         return [syllabus_text]  # Return original text as single module
 
-def compute_similarity_scores(question_embedding, module_embeddings):
-    """Compute cosine similarity between question and modules"""
+def compute_enhanced_similarity(question_text, question_embedding, module_text, module_embedding):
+    """Compute enhanced similarity using embeddings + keyword matching + concept overlap"""
     try:
-        similarities = cosine_similarity([question_embedding], module_embeddings)[0]
-        return similarities.tolist()
+        # 1. Semantic similarity from embeddings (base score)
+        semantic_sim = cosine_similarity([question_embedding], [module_embedding])[0][0]
+
+        # 2. Keyword matching boost
+        stop_words = set(stopwords.words('english'))
+        question_words = set([
+            w.lower().strip(string.punctuation)
+            for w in word_tokenize(question_text)
+            if w.lower() not in stop_words and len(w) > 3
+        ])
+        module_words = set([
+            w.lower().strip(string.punctuation)
+            for w in word_tokenize(module_text)
+            if w.lower() not in stop_words and len(w) > 3
+        ])
+
+        # Calculate keyword overlap
+        if len(question_words) > 0:
+            keyword_overlap = len(question_words.intersection(module_words)) / len(question_words)
+        else:
+            keyword_overlap = 0.0
+
+        # 3. Extract and match key concepts
+        question_concepts = extract_key_concepts(question_text)
+        module_concepts = extract_key_concepts(module_text)
+
+        concept_overlap = 0.0
+        if len(question_concepts) > 0:
+            question_concept_set = set(question_concepts)
+            module_concept_set = set(module_concepts)
+
+            # Exact matches
+            exact_matches = len(question_concept_set.intersection(module_concept_set))
+
+            # Partial matches (substring matching for related terms)
+            partial_matches = 0
+            for q_concept in question_concept_set:
+                for m_concept in module_concept_set:
+                    if (q_concept in m_concept or m_concept in q_concept) and q_concept != m_concept:
+                        partial_matches += 0.5
+                        break
+
+            concept_overlap = (exact_matches + partial_matches) / len(question_concepts)
+
+        # 4. Combine scores with weighted formula
+        # Semantic similarity: 50%, Keyword overlap: 30%, Concept overlap: 20%
+        final_score = (
+            semantic_sim * 0.50 +
+            keyword_overlap * 0.30 +
+            concept_overlap * 0.20
+        )
+
+        # Boost score if there are strong keyword matches
+        if keyword_overlap > 0.3:
+            final_score = min(final_score * 1.15, 1.0)
+
+        logger.debug(f"Scores - Semantic: {semantic_sim:.3f}, Keyword: {keyword_overlap:.3f}, Concept: {concept_overlap:.3f}, Final: {final_score:.3f}")
+
+        return float(final_score)
+
     except Exception as e:
-        logger.error(f"Error computing similarities: {e}")
-        return [0.0] * len(module_embeddings)
+        logger.error(f"Error computing enhanced similarity: {e}")
+        return float(semantic_sim) if 'semantic_sim' in locals() else 0.0
 
 def extract_highlights(module_text, question_text, max_highlights=5):
     """Extract key highlights/keywords from module that relate to question"""
@@ -273,21 +364,24 @@ def analyze_questions():
         for question in questions:
             if not question.strip():
                 continue
-                
+
             # Generate embedding for question
             question_embedding = model.encode([question])[0]
-            
-            # Compute similarities
-            similarities = compute_similarity_scores(question_embedding, module_embeddings)
-            
-            # Analyze each module
+
+            # Analyze each module with enhanced similarity
             module_results = []
             relevant_modules = []
-            
-            for i, (module, similarity) in enumerate(zip(modules, similarities)):
+
+            for i, (module, module_embedding) in enumerate(zip(modules, module_embeddings)):
+                # Use enhanced similarity computation
+                similarity = compute_enhanced_similarity(
+                    question, question_embedding,
+                    module, module_embedding
+                )
+
                 is_relevant = similarity >= threshold
                 highlights = extract_highlights(module, question) if is_relevant else []
-                
+
                 module_result = {
                     "module_index": i,
                     "module_name": f"Module {i + 1}",
@@ -295,12 +389,12 @@ def analyze_questions():
                     "is_relevant": is_relevant,
                     "highlights": highlights
                 }
-                
+
                 module_results.append(module_result)
-                
+
                 if is_relevant:
                     relevant_modules.append(f"Module {i + 1}")
-            
+
             analysis_results.append({
                 "question": question,
                 "module_results": module_results,
